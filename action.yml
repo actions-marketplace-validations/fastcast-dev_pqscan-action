@@ -1,0 +1,28 @@
+name: Post-quantum TLS check
+description: Fail a build when a site drops below the post-quantum readiness level you choose.
+author: fastcast
+branding: { icon: lock, color: green }
+inputs:
+  targets:
+    description: Sites to check, separated by spaces or new lines (host or host:port). They must be reachable from the internet.
+    required: true
+  fail-under:
+    description: Lowest level that passes, Q0 to Q4. Q2 means ordinary browsers get post-quantum encryption.
+    default: Q2
+  server:
+    description: PQC Scan server. Change this if you host your own.
+    default: https://pqscan.fastcast.dev
+outputs:
+  results:
+    description: 'JSON list of {"target", "level", "score", "ok"}.'
+    value: ${{ steps.check.outputs.results }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      run: '"$GITHUB_ACTION_PATH/check.sh"'
+      env:
+        PQ_TARGETS: ${{ inputs.targets }}
+        PQ_FAIL_UNDER: ${{ inputs.fail-under }}
+        PQ_SERVER: ${{ inputs.server }}

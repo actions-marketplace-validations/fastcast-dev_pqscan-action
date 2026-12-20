@@ -1,4 +1,4 @@
-name: Post-quantum TLS check
+name: PQC Scan TLS Readiness
 description: Fail a build when a site drops below the post-quantum readiness level you choose.
 author: fastcast
 branding: { icon: lock, color: green }
